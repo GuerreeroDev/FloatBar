@@ -12,7 +12,7 @@ extension AXUIElement {
     func attr<T>(_ name: String) -> T? {
         var value: CFTypeRef?
         guard AXUIElementCopyAttributeValue(self, name as CFString, &value) == .success,
-              let v = value else { return nil }
+        let v = value else { return nil }
         return v as? T
     }
 
