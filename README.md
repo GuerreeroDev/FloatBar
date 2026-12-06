@@ -23,10 +23,10 @@ The macOS menu bar is always stuck at the top of the screen, and the notch can h
 
 ## Features
 
-- Follows the focused window, with smooth animations
-- Runs the real app menu items
-- Notch-aware, with a `»` menu for overflow
-- Wi‑Fi, battery, Control Center and clock built in
+- [ ] Follows the focused window, with smooth animations
+- [ ] Runs the real app menu items
+- [ ] Notch-aware, with a `»` menu for overflow
+- [ ] Wi‑Fi, battery, Control Center and clock built in
 
 ## Install
 
