@@ -184,3 +184,4 @@ Released under the **MIT** license. See the [`LICENSE`](LICENSE) file.
 <div align="center">
 Built with Swift and SwiftUI. If you like it, give the repo a ⭐!
 </div>
+"# FloatBar" 
