@@ -14,10 +14,7 @@ final class BarModel: ObservableObject {
     @Published var menus: [MenuNode] = []
     @Published var width: CGFloat = 400
     @Published var appID: Int = 0
-
-    /// Con poco ancho se oculta la parte de estado (hora, batería...).
     var showStatus: Bool { width >= 600 }
-
     func split() -> (shown: [MenuNode], hidden: [MenuNode]) {
         let available = width - 12 - 36 - (showStatus ? 270 : 0)
         var used: CGFloat = 0
@@ -41,7 +38,7 @@ struct BarView: View {
             HStack(spacing: 0) {
                 ForEach(Array(parts.shown.enumerated()), id: \.offset) { i, node in
                     MenuTitleButton(title: node.title, bold: i == 0,
-                                    makeMenu: { AXMenu(element: node.element) })
+                         makeMenu: { AXMenu(element: node.element) })
                         .fixedSize()
                 }
                 if !parts.hidden.isEmpty {
@@ -59,21 +56,18 @@ struct BarView: View {
             }
             .id(model.appID)
             .transition(.opacity)
-
             Spacer(minLength: 8)
-
             if model.showStatus { StatusView() }
         }
         .padding(.horizontal, 6)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
-            .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5))
+        .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5))
         .animation(.easeInOut(duration: 0.2), value: model.appID)
     }
 }
 
-/// Botón AppKit con resaltado al pasar el ratón; abre un menú o ejecuta una acción.
 final class PopupButton: NSButton {
     var makeMenu: (() -> NSMenu)?
     var onClick: (() -> Void)?
@@ -99,8 +93,8 @@ final class PopupButton: NSButton {
         super.updateTrackingAreas()
         trackingAreas.forEach(removeTrackingArea)
         addTrackingArea(NSTrackingArea(rect: bounds,
-                                       options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
-                                       owner: self))
+        options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+        owner: self))
     }
 
     override func mouseEntered(with event: NSEvent) { setHover(true) }
