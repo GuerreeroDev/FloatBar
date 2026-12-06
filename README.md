@@ -60,7 +60,7 @@ FloatBar needs **Accessibility** to read other apps' menus.
 
 ## Privacy
 
-No internet, no data collected. It only reads menu structure and window position.
+**NO** internet, **NO** data collected. It only reads menu structure and window position.
 
 ## Roadmap
 
