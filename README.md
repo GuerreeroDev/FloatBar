@@ -10,7 +10,6 @@
 ![Status: beta](https://img.shields.io/badge/status-beta-yellow)
 ![MIT License](https://img.shields.io/badge/license-MIT-green)
 
-<!-- Replace this line with your screenshot: ![FloatBar in action](docs/screenshot.png) -->
 
 </div>
 
