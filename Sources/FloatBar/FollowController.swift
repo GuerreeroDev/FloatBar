@@ -1,28 +1,22 @@
 import AppKit
 import ApplicationServices
 
-/// Vigila la ventana enfocada y mantiene la barra pegada encima de ella, con animaciones.
 final class FollowController {
     static let shared = FollowController()
-
     private let model = BarModel()
     private lazy var panel = BarPanel(model: model)
     private var timer: Timer?
-
     private var currentPID: pid_t = 0
     private var lastMenuLoad = Date.distantPast
     private var lastRead = Date.distantPast
-
-    private var target: NSRect?      // dónde debe estar la barra
-    private var current = NSRect.zero // dónde está dibujada ahora
+    private var target: NSRect?
+    private var current = NSRect.zero
     private var shown = false
-
     private let barHeight: CGFloat = 28
     private let gap: CGFloat = 4
 
     func start() {
         guard timer == nil else { return }
-        // 60 Hz para animar; la Accesibilidad se lee a 30 Hz.
         timer = Timer.scheduledTimer(withTimeInterval: 1.0 / 60.0, repeats: true) { [weak self] _ in
             self?.tick()
         }
@@ -36,15 +30,13 @@ final class FollowController {
         animate()
     }
 
-    // MARK: - Animación
-
     private func animate() {
         guard let t = target else { fadeOut(); return }
 
         if !shown {
             shown = true
             if !panel.isVisible {
-                current = t.offsetBy(dx: 0, dy: -8)   // entra deslizándose hacia arriba
+                current = t.offsetBy(dx: 0, dy: -8)
                 panel.setFrame(current, display: false)
                 panel.alphaValue = 0
                 panel.orderFrontRegardless()
@@ -77,8 +69,6 @@ final class FollowController {
         })
     }
 
-    // MARK: - Dónde colocar la barra
-
     private func computeTarget() -> NSRect? {
         let enabled = UserDefaults.standard.object(forKey: "enabled") as? Bool ?? true
         guard enabled, AXIsProcessTrusted(),
@@ -106,19 +96,14 @@ final class FollowController {
             model.menus = MenuReader.topLevel(pid: app.processIdentifier)
         }
         guard !model.menus.isEmpty else { return nil }
-
-        // AX: origen arriba-izquierda. Cocoa: origen abajo-izquierda.
         let primaryH = NSScreen.screens.first?.frame.height ?? 0
         let winRect = CGRect(x: f.minX, y: primaryH - f.maxY, width: f.width, height: f.height)
         let center = CGPoint(x: winRect.midX, y: winRect.midY)
         guard let screen = NSScreen.screens.first(where: { $0.frame.contains(center) }) ?? NSScreen.main
         else { return nil }
-
-        // Techo = por debajo de la barra del sistema Y de la zona del notch.
         let vis = screen.visibleFrame
         let ceiling = min(vis.maxY, screen.frame.maxY - screen.safeAreaInsets.top)
         guard ceiling - winRect.maxY >= barHeight + gap else { return nil }
-
         let width = min(max(winRect.width, 320), vis.width)
         let x = min(max(winRect.minX, vis.minX), vis.maxX - width)
         if model.width != width { model.width = width }
