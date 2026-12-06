@@ -4,15 +4,14 @@
 
 **Your Mac's menu bar, attached to the window you're using.**
 
-| Before | After |
-| --- | --- |
-| ![Before: the system menu bar, far from the window](docs/before.png) | ![After: FloatBar above the window](docs/after.png) |
-
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-blue)
 ![Swift 5.9](https://img.shields.io/badge/Swift-5.9-orange)
 ![Status: beta](https://img.shields.io/badge/status-beta-yellow)
 ![MIT License](https://img.shields.io/badge/license-MIT-green)
 
+| Before | After |
+| --- | --- |
+| ![Before: the system menu bar, far from the window](docs/before.png) | ![After: FloatBar above the window](docs/after.png) |
 
 </div>
 
