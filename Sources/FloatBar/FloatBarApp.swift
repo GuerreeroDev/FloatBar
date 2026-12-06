@@ -6,7 +6,6 @@ struct FloatBarApp: App {
     @AppStorage("enabled") private var enabled = true
 
     var body: some Scene {
-        // Único icono de control de la app (la barra real es el panel flotante).
         MenuBarExtra("FloatBar", systemImage: "rectangle.topthird.inset.filled") {
             Toggle("Barra de menú flotante", isOn: $enabled)
             Divider()
@@ -18,7 +17,7 @@ struct FloatBarApp: App {
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.setActivationPolicy(.accessory)   // sin icono en el Dock
+        NSApp.setActivationPolicy(.accessory)
         _ = AX.requestTrust()
         FollowController.shared.start()
     }
