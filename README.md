@@ -1,7 +1,5 @@
 <div align="center">
 
-**English** · [Español](README.md)
-
 # FloatBar
 
 **Your Mac's menu bar, attached to the window you're actually using.**
@@ -178,10 +176,3 @@ If you find a bug, open an issue with your macOS version, whether your Mac has a
 ## License
 
 Released under the **MIT** license. See the [`LICENSE`](LICENSE) file.
-
----
-
-<div align="center">
-Built with Swift and SwiftUI. If you like it, give the repo a ⭐!
-</div>
-"# FloatBar" 
