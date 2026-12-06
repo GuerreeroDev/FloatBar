@@ -13,14 +13,12 @@ struct MenuNode {
 }
 
 enum MenuReader {
-    /// Menús de primer nivel de la app (sin el menú Apple).
     static func topLevel(pid: pid_t) -> [MenuNode] {
         let app = AXUIElementCreateApplication(pid)
         guard let bar: AXUIElement = app.attr(kAXMenuBarAttribute) else { return [] }
         return bar.children.dropFirst().map(node(from:)).filter { !$0.title.isEmpty }
     }
 
-    /// Elementos dentro de un item (barra o submenú). Se lee bajo demanda.
     static func items(of parent: AXUIElement) -> [MenuNode] {
         guard let menu = parent.children.first(where: { $0.role == kAXMenuRole }) else { return [] }
         return menu.children.map(node(from:))
@@ -37,7 +35,7 @@ enum MenuReader {
         if mods & 1 != 0 { flags.insert(.shift) }
         if mods & 2 != 0 { flags.insert(.option) }
         if mods & 4 != 0 { flags.insert(.control) }
-        if mods & 8 == 0 { flags.insert(.command) }   // bit 3 = "sin Command"
+        if mods & 8 == 0 { flags.insert(.command) } // no cmd
 
         return MenuNode(
             element: e, title: title, enabled: enabled, checked: !mark.isEmpty,
@@ -47,7 +45,6 @@ enum MenuReader {
     }
 }
 
-/// NSMenu que se rellena al abrirse leyendo el árbol de Accesibilidad de la app real.
 final class AXMenu: NSMenu, NSMenuDelegate {
     let element: AXUIElement
 
@@ -62,12 +59,11 @@ final class AXMenu: NSMenu, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
         for node in MenuReader.items(of: element) {
-            menu.addItem(node.isSeparator ? .separator() : AXMenuItem(node: node))
+        menu.addItem(node.isSeparator ? .separator() : AXMenuItem(node: node))
         }
     }
 }
 
-/// Item que, al elegirlo, "pulsa" el item equivalente en la app real.
 final class AXMenuItem: NSMenuItem {
     let element: AXUIElement
 
@@ -84,7 +80,6 @@ final class AXMenuItem: NSMenuItem {
         }
     }
     required init(coder: NSCoder) { fatalError("init(coder:) no implementado") }
-
     @objc func press() {
         AXUIElementPerformAction(element, kAXPressAction as CFString)
     }
