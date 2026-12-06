@@ -5,7 +5,6 @@ final class FirstMouseHostingView<Content: View>: NSHostingView<Content> {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }
 
-/// Panel flotante, sin borde y que NO roba el foco a la app que estás usando.
 final class BarPanel: NSPanel {
     init(model: BarModel) {
         super.init(contentRect: .zero,
