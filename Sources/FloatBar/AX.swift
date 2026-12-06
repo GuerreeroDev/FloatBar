@@ -2,7 +2,6 @@ import AppKit
 import ApplicationServices
 
 enum AX {
-    /// Pide (si hace falta) el permiso de Accesibilidad. Devuelve si ya está concedido.
     static func requestTrust() -> Bool {
         let key = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
         return AXIsProcessTrustedWithOptions([key: true] as CFDictionary)
@@ -20,7 +19,6 @@ extension AXUIElement {
     var children: [AXUIElement] { attr(kAXChildrenAttribute) ?? [] }
     var role: String { attr(kAXRoleAttribute) ?? "" }
 
-    /// Frame en coordenadas AX (origen arriba-izquierda de la pantalla principal).
     var frame: CGRect? {
         guard let pv: AXValue = attr(kAXPositionAttribute),
               let sv: AXValue = attr(kAXSizeAttribute) else { return nil }
