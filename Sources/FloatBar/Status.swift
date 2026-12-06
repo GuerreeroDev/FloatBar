@@ -3,10 +3,8 @@ import SwiftUI
 import IOKit.ps
 import CoreWLAN
 
-/// Datos del lado derecho de la barra: Wi-Fi, batería y hora.
 final class StatusModel: ObservableObject {
     static let shared = StatusModel()
-
     @Published var clock = ""
     @Published var batteryPercent: Int?
     @Published var batterySymbol = "battery.100"
@@ -59,7 +57,6 @@ final class StatusModel: ObservableObject {
     }
 }
 
-/// Pulsa el icono real de la barra del sistema; si no lo encuentra, abre el ajuste.
 enum SystemActions {
     static func press(_ keys: [String], fallback: String) {
         if let item = findExtra(keys) {
@@ -94,25 +91,25 @@ struct StatusView: View {
     var body: some View {
         HStack(spacing: 0) {
             MenuTitleButton(symbol: s.wifiSymbol, onClick: {
-                SystemActions.press(["wifi", "wi-fi"],
-                                    fallback: "x-apple.systempreferences:com.apple.wifi-settings-extension")
+            SystemActions.press(["wifi", "wi-fi"],
+            fallback: "x-apple.systempreferences:com.apple.wifi-settings-extension")
             }).fixedSize()
 
             if let p = s.batteryPercent {
-                MenuTitleButton(title: "\(p)%", symbol: s.batterySymbol, onClick: {
-                    SystemActions.press(["battery", "bater"],
-                                        fallback: "x-apple.systempreferences:com.apple.Battery-Settings.extension")
-                }).fixedSize()
+            MenuTitleButton(title: "\(p)%", symbol: s.batterySymbol, onClick: {
+            SystemActions.press(["battery", "bater"],
+            fallback: "x-apple.systempreferences:com.apple.Battery-Settings.extension")
+            }).fixedSize()
             }
 
             MenuTitleButton(symbol: "switch.2", onClick: {
-                SystemActions.press(["controlcenter", "control center", "centro de control"],
-                                    fallback: "x-apple.systempreferences:com.apple.ControlCenter-Settings.extension")
+            SystemActions.press(["controlcenter", "control center", "centro de control"],
+            fallback: "x-apple.systempreferences:com.apple.ControlCenter-Settings.extension")
             }).fixedSize()
 
             MenuTitleButton(title: s.clock, onClick: {
-                SystemActions.press(["clock", "reloj"],
-                                    fallback: "x-apple.systempreferences:com.apple.Date-Time-Settings.extension")
+            SystemActions.press(["clock", "reloj"],
+            fallback: "x-apple.systempreferences:com.apple.Date-Time-Settings.extension")
             }).fixedSize()
         }
     }
