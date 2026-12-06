@@ -19,7 +19,7 @@
 
 ## What it does
 
-The macOS menu bar is always stuck at the top of the screen, and the notch can hide some menus. FloatBar shows the active app's menus in a **floating bar above its window**, follows it, and stays clear of the notch.
+The macOS **menu bar** is always stuck at the top of the screen, and the notch can hide some menus. **FloatBar** shows the active app's menus in a **floating bar above its window**, follows it, and stays clear of the notch.
 
 ## Features
 
